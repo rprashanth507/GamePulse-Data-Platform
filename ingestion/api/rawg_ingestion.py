@@ -20,6 +20,7 @@ BASE_URL = "https://api.rawg.io/api/games"
 
 PAGE_SIZE = 40
 MAX_GAMES = 2000
+MIN_RATINGS_COUNT = 100
 
 OUTPUT_FILE = (
     Path(__file__).parent / "output" / "rawg_games.jsonl"
@@ -60,6 +61,11 @@ def extract_games():
             games = data.get("results", [])
 
             for game in games:
+
+                ratings_count = game.get("ratings_count", 0)
+
+                if ratings_count < MIN_RATINGS_COUNT: # Extract only games with at least 100 ratings
+                    continue
 
                 file.write(
                     json.dumps(game) + "\n"
