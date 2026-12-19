@@ -22,6 +22,10 @@ PAGE_SIZE = 40
 MAX_GAMES = 2000
 MIN_RATINGS_COUNT = 100
 
+START_DATE = "1980-01-01"
+END_DATE = "2017-12-31"
+
+
 OUTPUT_FILE = (
     Path(__file__).parent / "output" / "rawg_games.jsonl"
 )
@@ -33,7 +37,8 @@ def extract_games():
     params = {
         "key": API_KEY,
         "page_size": PAGE_SIZE,
-        "ordering": "-rating"
+        "ordering": "-rating",
+        "dates": f"{START_DATE},{END_DATE}"
     }
 
     next_url = BASE_URL
